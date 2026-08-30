@@ -31,8 +31,7 @@ static inline void put(Frame *f, int x, int y, u8 r, u8 g, u8 b) {
 }
 
 static void clear(Frame *f, u8 r, u8 g, u8 b) {
-    for (int x=0; x<TOP_W; x++)
-        for (int y=0; y<H; y++) put(f,x,y,r,g,b);
+    for (int x=0; x<TOP_W; x++) for (int y=0; y<H; y++) put(f,x,y,r,g,b);
 }
 
 static void rect(Frame *f,int x,int y,int w,int h,u8 r,u8 g,u8 b) {
@@ -87,7 +86,6 @@ static void text(Frame *f,int x,int y,const char *s,int scale,u8 r,u8 g,u8 b) {
     }
 }
 
-/* Positive depth pushes the object toward the viewer; negative depth pulls it behind. */
 static void draw_eye(Frame *f, bool left_eye) {
     clear(f,4,6,12);
     int parallax=(int)(depth*28.0f);
@@ -101,7 +99,6 @@ static void draw_eye(Frame *f, bool left_eye) {
         for(int x=-4;x<=4;x++) line(f,200,42,200+x*45,218,20,30,48);
     }
 
-    /* A white reference at the screen plane stays in exactly the same place. */
     rect(f,198,111,5,5,255,255,255);
 
     float a=spin;
@@ -115,7 +112,6 @@ static void draw_eye(Frame *f, bool left_eye) {
     }
     circle(f,object_x,cy,18,255,210,40);
 
-    /* Five independently parallaxed markers provide several depth planes. */
     for(int i=0;i<5;i++) {
         float t=spin*0.6f+i*1.2566f;
         int d=i+1;
